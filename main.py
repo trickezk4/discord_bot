@@ -26,8 +26,8 @@ intents.members = True         # Bắt buộc để bot có thể thêm/xóa Rol
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 # Thông tin cấu hình (Thay bằng ID thật trên server của bạn)
-PUNISH_ROLE_ID = 123456789012345678  # ID của Role [Đang bị phạt]
-PUNISH_CHANNEL_ID = 987654321098765432 # ID của kênh #phong-giam-xep
+PUNISH_ROLE_ID = 1522338333836050442  # ID của Role [Đang bị phạt]
+PUNISH_CHANNEL_ID = 1522315527068844033 # ID của kênh #phong-giam-xep
 
 # Danh sách các câu phạt mặc định nếu Admin không tự nhập
 DEFAULT_PHRASES = [
@@ -64,7 +64,7 @@ async def on_ready():
 
 
 # --- LỆNH 1: /phat ---
-@bot.tree.command(name="phat", description="Phạt user chép phạt vào phòng giam")
+@bot.tree.command(name="tungay", description="Phạt user chép phạt vào phòng giam")
 @app_commands.describe(
     user="Người bị phạt", 
     so_lan="Số lần phải chép", 
