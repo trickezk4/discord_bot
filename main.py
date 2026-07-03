@@ -100,7 +100,7 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
         )
 
     # 5. Gửi thông báo VÀO THẲNG PHÒNG GIAM để user khỏi quên
-    phong_giam = bot.get_channel(CHANNEL_PHAT_ID)
+    phong_giam = bot.get_channel(PUNISH_CHANNEL_ID)
     if phong_giam:
         await phong_giam.send(
             f"🚨 {user.mention} bắt đầu thi hành án!\n"
