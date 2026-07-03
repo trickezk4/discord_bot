@@ -132,7 +132,7 @@ async def anxa(interaction: discord.Interaction, user: discord.Member):
         await user.remove_roles(role_phat)
 
     # 3. Thông báo
-    await interaction.followup.send(f"🕊️ {user.mention} đã nhận được sự khoan hồng từ Admin và được thả tự do!")
+    await interaction.followup.send(f"🕊️ {user.mention} đã nhận được sự khoan hồng từ Chính quyền và được thả tự do!")
 
 
 # --- SỰ KIỆN: LẮNG NGHE TIN NHẮN TẠI PHÒNG GIAM ---
