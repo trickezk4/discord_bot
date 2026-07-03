@@ -94,12 +94,20 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
     if role_phat:
         await user.add_roles(role_phat)
 
-    # 4. Thông báo kết quả
-    await interaction.followup.send(
-        f"🔨 Đã đày {user.mention} vào phòng giam. Phải chép **{so_lan}** lần câu:\n"
-        f"> `{phrase_to_type}`\n"
-        f"Hãy vào kênh <#{PUNISH_CHANNEL_ID}> để thi hành án!"
-    )
+    # 4. Thông báo kết quả tại kênh gõ lệnh (Kênh của Admin)
+        await interaction.followup.send(
+            f"🔨 Đã đày {user.mention} vào phòng giam. Phải chép **{so_lan}** lần."
+        )
+
+    # 5. Gửi thông báo VÀO THẲNG PHÒNG GIAM để user khỏi quên
+    phong_giam = bot.get_channel(CHANNEL_PHAT_ID)
+    if phong_giam:
+        await phong_giam.send(
+            f"🚨 {user.mention} bắt đầu thi hành án!\n"
+            f"Yêu cầu chép phạt chính xác **{so_lan}** lần câu dưới đây:\n"
+            f"👉 `{phrase_to_type}`\n"
+            f"*(Nhập đúng bot sẽ thả ✅, nhập sai bot thả ❌)*"
+        )
 
 
 # --- LỆNH 2: /anxa ---
