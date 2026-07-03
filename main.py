@@ -26,8 +26,8 @@ intents.members = True         # Bắt buộc để bot có thể thêm/xóa Rol
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 # Thông tin cấu hình (Thay bằng ID thật trên server của bạn)
-PUNISH_ROLE_ID = 1522338333836050442  # ID của Role [Đang bị phạt]
-PUNISH_CHANNEL_ID = 1522315527068844033 # ID của kênh #phong-giam-xep
+PUNISH_ROLE_ID = 1522566739626295336  # ID của Role [Đang bị phạt]
+PUNISH_CHANNEL_ID = 1522566591756111913 # ID của kênh #phong-giam-xep
 
 # Danh sách các câu phạt mặc định nếu Admin không tự nhập
 DEFAULT_PHRASES = [
