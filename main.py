@@ -184,7 +184,12 @@ async def on_message(message: discord.Message):
                             # Cập nhật lại DB nếu chưa chép xong
                             await cur.execute("UPDATE punishments SET lines_left = %s WHERE user_id = %s", (lines_left, message.author.id))
                             # Thả reaction check mark (✅) để user biết đã được tính
-                            await message.add_reaction("✅")
+                            # await message.add_reaction("✅")
+                            # Gửi message để user biết 
+                            await message.channel.send(
+                                f"✅ Cải tạo tốt, bạn được giảm án 1 năm!\n"
+                                f":timer: Bạn còn lại {lines_left} năm tù!\n"
+                                )
                         else:
                             # Nếu đã về 0 -> Xong án phạt
                             # Xóa khỏi DB
