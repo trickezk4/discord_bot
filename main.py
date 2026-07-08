@@ -94,10 +94,20 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
     if role_phat:
         await user.add_roles(role_phat)
 
+# --- TÍNH NĂNG MỚI: XỬ LÝ VOICE CHANNEL ---
+    # Kiểm tra xem user có đang ngồi trong bất kỳ kênh Voice nào không
+    if user.voice and user.voice.channel:
+        try:
+            # Lệnh này sẽ ngắt kết nối user khỏi kênh thoại hiện tại
+            await user.move_to(None)
+        except discord.Forbidden:
+            # Bỏ qua nếu bot thiếu quyền "Move Members" trên server
+            print(f"Không có quyền ngắt kết nối Voice của {user.name}")
+
     # 4. Thông báo kết quả tại kênh gõ lệnh (Kênh của Admin)
-        await interaction.followup.send(
-            f"🔨 Đã đày {user.mention} vào phòng giam. Phải chép **{so_lan}** lần."
-        )
+    await interaction.followup.send(
+        f"🔨 Đã đày {user.mention} vào phòng giam. Phải chép **{so_lan}** lần."
+    )
 
     # 5. Gửi thông báo VÀO THẲNG PHÒNG GIAM để user khỏi quên
     phong_giam = bot.get_channel(PUNISH_CHANNEL_ID)
@@ -106,7 +116,6 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
             f"🚨 {user.mention} bắt đầu thi hành án!\n"
             f"Yêu cầu chép phạt chính xác **{so_lan}** lần câu dưới đây:\n"
             f"👉 `{phrase_to_type}`\n"
-            f"*(Nhập đúng bot sẽ thả ✅, nhập sai bot thả ❌)*"
         )
 
 
