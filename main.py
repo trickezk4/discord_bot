@@ -96,25 +96,29 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
 
 # --- TÍNH NĂNG MỚI: XỬ LÝ VOICE CHANNEL ---
     # Kiểm tra xem user có đang ngồi trong bất kỳ kênh Voice nào không
-    if user.voice and user.voice.channel:
+    if user.voice: #and user.voice.channel:
         try:
-            # Lệnh này sẽ ngắt kết nối user khỏi kênh thoại hiện tại
-            await user.move_to(None)
+            # Lệnh này sẽ ngắt kết nối user khỏi kênh thoại hiện tại (dùng khi muốn block theo role)
+        #     await user.move_to(None)
+        # except discord.Forbidden:
+        #     # Bỏ qua nếu bot thiếu quyền "Move Members" trên server
+        #     print(f"Không có quyền ngắt kết nối Voice của {user.name}")
+            # Mute user luôn (Hiện mic muted đỏ)
+            await user.edit(mute=True) 
         except discord.Forbidden:
-            # Bỏ qua nếu bot thiếu quyền "Move Members" trên server
-            print(f"Không có quyền ngắt kết nối Voice của {user.name}")
+            print(f"Bot thiếu quyền Mute đối với {user.name}")
 
     # 4. Thông báo kết quả tại kênh gõ lệnh (Kênh của Admin)
     await interaction.followup.send(
-        f"🔨 Đã đày {user.mention} vào phòng giam. Phải chép **{so_lan}** lần."
+        f"🔨 Đã đày {user.mention} vào phòng giam. Tuyên án **{so_lan}** năm!"
     )
 
     # 5. Gửi thông báo VÀO THẲNG PHÒNG GIAM để user khỏi quên
     phong_giam = bot.get_channel(PUNISH_CHANNEL_ID)
     if phong_giam:
         await phong_giam.send(
-            f"🚨 {user.mention} bắt đầu thi hành án!\n"
-            f"Yêu cầu chép phạt chính xác **{so_lan}** lần câu dưới đây:\n"
+            f"{user.mention} Bạn đã được nhà nước bao nuôi {so_lan} năm!\n"
+            f"🚨 Hãy chăm chỉ cải tạo để được tái nghiện với cộng đồng:\n"
             f"👉 `{phrase_to_type}`\n"
         )
 
@@ -139,6 +143,14 @@ async def anxa(interaction: discord.Interaction, user: discord.Member):
     role_phat = interaction.guild.get_role(PUNISH_ROLE_ID)
     if role_phat:
         await user.remove_roles(role_phat)
+
+    # 3. MỞ LẠI MICRO NẾU ĐANG TRONG VOICE
+    if user.voice:
+        try:
+            await user.edit(mute=False)
+        except discord.Forbidden:
+            print(f"Lỗi khi /anxa")
+
 
     # 3. Thông báo
     await interaction.followup.send(f"🕊️ {user.mention} đã nhận được sự khoan hồng từ Chính quyền và được thả tự do!")
@@ -183,8 +195,15 @@ async def on_message(message: discord.Message):
                             if role_phat:
                                 await message.author.remove_roles(role_phat)
                             
+                            # MỞ LẠI MICRO NẾU ĐANG TRONG VOICE
+                            if message.author.voice:
+                                try:
+                                    await message.author.edit(mute=False)
+                                except discord.Forbidden:
+                                    print(f"Lỗi khi đang phạt")
+
                             # Thông báo chúc mừng
-                            await message.channel.send(f"🎉 Chúc mừng {message.author.mention} đã chép phạt xong và được tái hòa nhập cộng đồng!")
+                            await message.channel.send(f"🎉 Chúc mừng {message.author.mention} đã mãn hạn và được tái hòa nhập cộng đồng!")
                     else:
                         # Nếu chép sai, thả reaction dấu X
                         await message.add_reaction("❌")
