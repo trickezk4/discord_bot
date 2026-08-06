@@ -1,5 +1,5 @@
 import discord
-from discord.ext import commands
+from discord.ext import commands, tasks
 from discord import app_commands
 import aiomysql
 import os
@@ -48,6 +48,22 @@ async def get_db_pool():
         autocommit=True # Tự động lưu thay đổi vào DB
     )
 
+# --- TÁC VỤ CHẠY NGẦM: GIỮ DATABASE LUÔN THỨC ---
+@tasks.loop(hours=1)
+async def keep_db_alive():
+    # Kiểm tra xem pool DB đã được tạo chưa để tránh lỗi khi bot vừa bật lên
+    if hasattr(bot, 'db_pool'):
+        try:
+            async with bot.db_pool.acquire() as conn:
+                async with conn.cursor() as cur:
+                    # Chạy một câu lệnh SQL vô nghĩa và tốn ít tài nguyên nhất
+                    await cur.execute("SELECT 1")
+                    # Lấy kết quả ra (không để làm gì, chỉ để DB biết là có tương tác)
+                    await cur.fetchone()
+            print("🔄 [System] Đã ping Database để giữ kết nối luôn mở.")
+        except Exception as e:
+            print(f"⚠️ [Warning] Lỗi khi ping DB: {e}")
+
 # --- SỰ KIỆN KHI BOT KHỞI ĐỘNG XONG ---
 @bot.event
 async def on_ready():
@@ -61,6 +77,10 @@ async def on_ready():
         print(f"🔄 Đã đồng bộ {len(synced)} lệnh Slash Commands.")
     except Exception as e:
         print(f"❌ Lỗi đồng bộ lệnh: {e}")
+
+    # Khởi động bộ đếm giờ ping Database
+    if not keep_db_alive.is_running():
+        keep_db_alive.start()
 
 
 # --- LỆNH 1: /phat ---
