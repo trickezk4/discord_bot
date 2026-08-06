@@ -109,6 +109,22 @@ async def phat(interaction: discord.Interaction, user: discord.Member, so_lan: i
                 (user.id, so_lan, phrase_to_type)
             )
 
+    # Trước khi chạy dòng await user.add_roles(role_phat)
+    # Hãy thêm đoạn này:
+    
+    bot_member = interaction.guild.get_member(bot.user.id)
+    my_top_role = bot_member.top_role
+    target_role = interaction.guild.get_role(PUNISH_ROLE_ID)
+    
+    print(f"--- DEBUG PERMISSION ---")
+    print(f"Bot Top Role: {my_top_role.name} (Pos: {my_top_role.position})")
+    print(f"Target Role: {target_role.name} (Pos: {target_role.position})")
+    
+    if my_top_role.position <= target_role.position:
+        print("❌ LỖI: Role của Bot thấp hơn hoặc bằng Role Phạt!")
+    else:
+        print("✅ Bot đủ quyền theo thứ tự Role.")
+
     # 3. Gán Role cho user
     role_phat = interaction.guild.get_role(PUNISH_ROLE_ID)
     if role_phat:
